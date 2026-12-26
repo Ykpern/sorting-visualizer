@@ -1,0 +1,64 @@
+[
+  {
+    "id": "baseline",
+    "scenario": {
+      "arrays": [
+        {
+          "id": "a",
+          "values": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "b",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "c",
+          "values": [
+            2,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "repeat",
+    "scenario": {
+      "arrays": [
+        {
+          "id": "a",
+          "values": [
+            3,
+            1,
+            2
+          ]
+        },
+        {
+          "id": "b",
+          "values": [
+            1,
+            2,
+            3
+          ]
+        },
+        {
+          "id": "c",
+          "values": [
+            2,
+            2,
+            1
+          ]
+        }
+      ]
+    }
+  }
+]
