@@ -8,20 +8,30 @@ Sorting algorithms are useful to compare when both their result and intermediate
 
 The core visualizer generates comparison frames for its implemented sorting process. The workflow verifies sorted values for several arrays. The independent merge sort recursively divides arrays, merges sorted halves, and counts element comparisons and moves including copied tails.
 
+### Recursive merge-sort comparison
+
+The independent benchmark uses a stable merge routine and counts comparisons and element moves while reconstructing the sorted values.
+
 ```mermaid
 flowchart TD
-    A["Arrays with sample values"]
-    B["Generate sorting frames"]
-    C["Run instrumented merge sort"]
-    D["Sorted result and operation report"]
-    A --> B
-    A --> C
-    B --> D
-    C --> D
-    D --> E["CLI or local HTTP response"]
+    A["Unsorted values"] --> B{"Length at most one?"}
+    B -->|Yes| C["Return sequence"]
+    B -->|No| D["Split sequence into two halves"]
+    D --> E["Recursively sort left half"]
+    D --> F["Recursively sort right half"]
+    E --> G{"Both halves have remaining elements?"}
+    F --> G
+    G -->|Yes| H["Compare front elements"]
+    H --> I{"Left element at most right?"}
+    I -->|Yes| J["Append left and advance its index"]
+    I -->|No| K["Append right and advance its index"]
+    J --> G
+    K --> G
+    G -->|No| L["Append remaining tail and count moves"]
+    L --> M["Return merged output"]
+    C --> N["Verify against sorted reference"]
+    M --> N
 ```
-
-The two branches use the same input. `algorithm_benchmark.py` contributes its own findings to the report assembled by `sort_comparison.py`, so the results can be inspected side by side.
 
 ## Getting started
 
